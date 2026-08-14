@@ -251,10 +251,8 @@ impl ExtensionNode {
         crypto: &(impl Crypto + ?Sized),
     ) -> NodeHash {
         buf.clear();
-        self.encode(buf);
-        let hash = NodeHash::from_encoded(buf, crypto);
-        buf.clear();
-        hash
+        self.encode_into_vec(buf);
+        NodeHash::from_encoded(buf, crypto)
     }
 
     /// Traverses own subtrie until reaching the node containing `path`
